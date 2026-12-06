@@ -1,0 +1,34 @@
+oggenc2.exe -q 5 .\New-Zealand-Auckland-City-02.wav -o .\New-Zealand-Auckland-City-02.ogg
+
+POWER SHELL
+Get-ChildItem *.wav | ForEach-Object { oggenc2.exe -q 5 $_.FullName -o "$($_.DirectoryName)\$($_.BaseName).ogg" }
+
+
+BAT FILE 
+@echo off
+for %%F in (*.wav) do (
+    oggenc2.exe -q 5 "%%F" -o "%%~nF.ogg"
+)
+pause
+
+
+you can convert a WAV file to OGG Vorbis from the command line:
+
+oggenc2.exe input.wav -o output.ogg
+Set the quality
+
+For example, quality 6:
+
+oggenc2.exe -q 6 input.wav -o output.ogg
+
+Common quality levels:
+
+-q 3 — smaller file, decent quality
+-q 5 — good general-purpose quality
+-q 6 — high quality
+-q 8 — very high quality
+
+You can also specify the output directory/name:
+
+oggenc2.exe -q 6 "C:\Audio\input.wav" -o "C:\Audio\output.ogg"
+
